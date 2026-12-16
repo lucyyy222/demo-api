@@ -26,22 +26,20 @@ pipeline {
       }
     }
 
-    stage('Install & Lint') {
+    stage('Install') {
       agent { docker { image 'node:22-alpine'; reuseNode true } }
-      steps {
-        sh 'npm ci'
-        sh 'npm run lint'
-      }
+      steps { sh 'npm ci' }
     }
-
-    stage('Tests') {
-      agent { docker { image 'node:22-alpine'; reuseNode true } }
-      steps {
-        sh 'npm test -- --reporters=default --reporters=jest-junit'
-      }
-      post {
-        always {
-          junit testResults: 'reports/*.xml', allowEmptyResults: true
+    stage('Qualité') {
+      parallel {
+        stage('Lint') {
+          agent { docker { image 'node:22-alpine'; reuseNode true } }
+          steps { sh 'npm run lint' }
+        }
+        stage('Tests') {
+          agent { docker { image 'node:22-alpine'; reuseNode true } }
+          steps { sh 'npm test -- --reporters=default --reporters=jest-junit' }
+          post { always { junit testResults: 'reports/*.xml', allowEmptyResults: true } }
         }
       }
     }
