@@ -3,7 +3,7 @@ pipeline {
 
   environment {
     REGISTRY   = 'docker.io'
-    IMAGE_NAME = 'lucyyy222/demo-api-cicd'   // votre dépôt Docker Hub
+    IMAGE_NAME = 'lucy262626/demo-api-cicd'   // votre dépôt Docker Hub
     JEST_JUNIT_OUTPUT_DIR = 'reports'         // dossier du rapport JUnit
     // IMAGE_TAG (<build>-<commit 7 car.>) est calculé dans le stage Checkout
   }
